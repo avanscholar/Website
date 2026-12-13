@@ -256,6 +256,7 @@ function renderResearch(main) {
         <div class="research-header-figures">
           ${headerFigures.map(fig => `
             <figure class="research-interest-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${fig.alt}">
+              ${fig.title ? `<figcaption class="research-figure-title">${fig.title}</figcaption>` : ''}
               <img src="${fig.src}" alt="${fig.alt}" loading="lazy">
             </figure>
           `).join('')}

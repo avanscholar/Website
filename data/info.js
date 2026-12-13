@@ -81,7 +81,7 @@ const INFO = {
   {
     icon: "♻️",
     title: "AI for Circular Economy",
-    description: "The circular economy is constrained by limited access to information on end-of-life processes, resulting in an estimated €25 billion in value loss.",
+    description: "The circular economy is constrained by limited access to information on end-of-life processes, resulting in an estimated Euro 25 billion in value loss.",
                 "Developing AI-driven computational frameworks that systematically identify, evaluate, and optimize alternative recycling, reuse, recovery,",
                 "and disposal pathways across the product life cycle. These frameworks integrate material and process knowledge with environmental, economic,",
                 "and technical performance metrics to enable sustainable and circular-by-design decisions. Their applicability has been demonstrated across diverse",

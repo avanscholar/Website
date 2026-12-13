@@ -66,6 +66,7 @@ const INFO = {
     cv:          "./assets/CV_Dr__Avan_Kumar.pdf",               // or a URL
     scholar:     "https://scholar.google.com/citations?user=vbz3EDQAAAAJ&hl=en&oi=ao",
     github:      "https://github.com/avanscholar",
+    huggingface: "https://huggingface.co/avankumar",
     linkedin:    "https://www.linkedin.com/in/avan-k-a5651bba/",
     twitter:     null,                          // set null to hide
     orcid:       "https://orcid.org/my-orcid?orcid=0009-0008-6071-6816",

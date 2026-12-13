@@ -178,7 +178,7 @@ function renderResearch(main) {
 
   const scientificCurationFigures = [
     { src: "../assets/exscibert.png", alt: "Ex-SciBERT scientific data curation framework", title: "Scientific Discover for Renewable Energy" },
-    { src: "../assets/ccullama.png", alt: "CCU-LLaMA scientific knowledge extraction framework", title: "Carbon Capture Tech. Assistant" },
+    { src: "../assets/ccullama.png", alt: "CCU-LLaMA scientific knowledge extraction framework", title: "CCU-LlaMA: Carbon Capture Tech. Assistant" },
     null,
   ];
 

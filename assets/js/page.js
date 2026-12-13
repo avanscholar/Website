@@ -159,9 +159,9 @@ function renderResearch(main) {
   ];
 
   const endOfLifeFigures = [
-    { src: "../assets/recycle.png", alt: "Recycle-BERT framework", title: "Recycle-BERT for Plastic Recycling" },
-    { src: "../assets/sustain.png", alt: "Sustain-LLaMA framework", title: "Sustain-LLaMA for Life Cycle and Environmental Impact Data" },
-    { src: "../assets/battery.png", alt: "AI-driven Battery Recycling Intelligence framework", title: "AI-driven Battery Recycling Intelligence" },
+    { src: "../assets/recycle.png", alt: "Recycle-BERT for Plastic Recycling", title: "Recycle-BERT for Plastic Recycling" },
+    { src: "../assets/sustain.png", alt: "Sustain-LLaMA for Life Cycle and Environmental Impact Data", title: "Sustain-LLaMA for Life Cycle and Environmental Impact Data" },
+    { src: "../assets/battery.png", alt: "AI-driven Battery Recycling Intelligence", title: "AI-driven Battery Recycling Intelligence" },
   ];
 
   const processModelingFigures = [

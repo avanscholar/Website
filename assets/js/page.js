@@ -159,9 +159,9 @@ function renderResearch(main) {
   ];
 
   const endOfLifeFigures = [
-    { src: "../assets/recycle.png", alt: "Product end-of-life recycling framework" },
-    { src: "../assets/sustain.png", alt: "Sustainable product end-of-life framework" },
-    { src: "../assets/battery.png", alt: "Product end-of-life allocation framework" },
+    { src: "../assets/recycle.png", alt: "Recycle-BERT framework", title: "Recycle-BERT" },
+    { src: "../assets/sustain.png", alt: "Sustain-LLaMA framework", title: "Sustain-LLaMA" },
+    { src: "../assets/battery.png", alt: "AI-driven Battery Recycling Intelligence framework", title: "AI-driven Battery Recycling Intelligence" },
   ];
 
   const processModelingFigures = [
@@ -194,6 +194,7 @@ function renderResearch(main) {
       <div class="research-header-figures">
         ${(i === 0 ? endOfLifeFigures : i === 1 ? processModelingFigures : i === 2 ? sustainableCircularFigures : i === 3 ? scientificCurationFigures : i === 4 ? academiaIndustryFigures : headerFigures).map(fig => fig ? `
           <figure class="research-interest-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${fig.alt}">
+            ${fig.title ? `<figcaption class="research-figure-title">${fig.title}</figcaption>` : ''}
             <img src="${fig.src}" alt="${fig.alt}" loading="lazy">
           </figure>
         ` : `<div class="research-interest-figure research-figure-empty" aria-hidden="true"></div>`).join('')}

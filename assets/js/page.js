@@ -153,32 +153,32 @@ function renderResearch(main) {
   const software  = INFO.software || [];
 
   const headerFigures = [
-    { src: "../assets/iterativeproject.png", alt: "The role of AI and optimization in sustainable engineering and the circular economy", title: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy" },
+    { src: "../assets/iterativeproject.jpg", alt: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy", title: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy" },
     { src: "../assets/goal.png", alt: "Research breadth and goals", title: "Research Breadth and Goals" },
     { src: "../assets/lab.png", alt: "Scope of potential lab", title: "Scope of Potential Lab." },
   ];
 
   const endOfLifeFigures = [
-    { src: "../assets/recycle.png", alt: "Recycle-BERT framework", title: "Recycle-BERT" },
-    { src: "../assets/sustain.png", alt: "Sustain-LLaMA framework", title: "Sustain-LLaMA" },
+    { src: "../assets/recycle.png", alt: "Recycle-BERT framework", title: "Recycle-BERT for Plastic Recycling" },
+    { src: "../assets/sustain.png", alt: "Sustain-LLaMA framework", title: "Sustain-LLaMA for Life Cycle and Environmental Impact Data" },
     { src: "../assets/battery.png", alt: "AI-driven Battery Recycling Intelligence framework", title: "AI-driven Battery Recycling Intelligence" },
   ];
 
   const processModelingFigures = [
-    { src: "../assets/methanol.png", alt: "Methanol process modeling framework" },
-    { src: "../assets/gasification.png", alt: "Gasification process modeling framework" },
-    { src: "../assets/allocation.png", alt: "Gasification process modeling framework" },
+    { src: "../assets/methanol.png", alt: "Methanol process modeling framework", title: "Methanol Process Modeling Framework", },
+    { src: "../assets/gasification.png", alt: "Gasification process modeling framework", title: "Gasification Process Modeling Framework" },
+    { src: "../assets/allocation.png", alt: "Gasification process modeling framework", title: "Waste Allocation for Better Utilization" },
   ];
 
   const sustainableCircularFigures = [
-    { src: "../assets/circularsystem.png", alt: "Sustainable and circular systems engineering framework" },
+    { src: "../assets/circularsystem.png", alt: "Sustainable and circular systems engineering framework", title: "Sustainable and Circular Systems Engineering Framework" },
     null,
     null,
   ];
 
   const scientificCurationFigures = [
-    { src: "../assets/exscibert.png", alt: "Ex-SciBERT scientific data curation framework" },
-    { src: "../assets/ccullama.png", alt: "CCU-LLaMA scientific knowledge extraction framework" },
+    { src: "../assets/exscibert.png", alt: "Ex-SciBERT scientific data curation framework", title: "Scientific Discover for Renewable Energy" },
+    { src: "../assets/ccullama.png", alt: "CCU-LLaMA scientific knowledge extraction framework", title: "Carbon Capture Tech. Assistant" },
     null,
   ];
 

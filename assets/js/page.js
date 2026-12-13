@@ -153,7 +153,7 @@ function renderResearch(main) {
   const software  = INFO.software || [];
 
   const headerFigures = [
-    { src: "../assets/iterative_project.jpg", alt: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy", title: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy" },
+    { src: "../assets/role_ai.jpg", alt: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy", title: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy" },
     { src: "../assets/goal.png", alt: "Research breadth and goals", title: "Research Breadth and Goals" },
     { src: "../assets/lab.png", alt: "Scope of potential lab", title: "Scope of Potential Lab." },
   ];

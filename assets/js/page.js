@@ -153,9 +153,9 @@ function renderResearch(main) {
   const software  = INFO.software || [];
 
   const headerFigures = [
-    { src: "../assets/iterativeproject.png", alt: "Iterative research project framework" },
-    { src: "../assets/goal.png", alt: "Research goals framework" },
-    { src: "../assets/lab.png", alt: "Research laboratory vision" },
+    { src: "../assets/iterativeproject.png", alt: "The role of AI and optimization in sustainable engineering and the circular economy", title: "The Role of AI and Optimization in Sustainable Engineering and the Circular Economy" },
+    { src: "../assets/goal.png", alt: "Research breadth and goals", title: "Research Breadth and Goals" },
+    { src: "../assets/lab.png", alt: "Scope of potential lab", title: "Scope of Potential Lab." },
   ];
 
   const endOfLifeFigures = [

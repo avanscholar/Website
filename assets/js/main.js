@@ -115,6 +115,10 @@ function buildHero() {
         <div class="hero-links">${buttons}</div>
       </div>
 
+      <div class="home-slogan" role="note">
+        <span>AI empowers experts to shape a better future—it will not replace them.</span>
+      </div>
+
       <div class="research-impact" aria-label="Research impact">
         <a class="impact-card" href="${INFO.links.scholar}" target="_blank" rel="noopener">
           <span class="impact-value">${INFO.scholarStats?.citations != null ? Number(INFO.scholarStats.citations).toLocaleString() : '—'}</span>

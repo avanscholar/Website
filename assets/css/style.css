@@ -1941,3 +1941,15 @@ h1, h2, h3, h4 {
     text-align: center;
   }
 }
+
+
+/* Titles above Research/Software figures */
+.research-figure-title {
+  width: 100%;
+  margin: 0 0 .65rem;
+  color: var(--clr-primary);
+  font-size: .82rem;
+  line-height: 1.35;
+  font-weight: 700;
+  text-align: center;
+}

@@ -1953,3 +1953,15 @@ h1, h2, h3, h4 {
   font-weight: 700;
   text-align: center;
 }
+
+
+/* Center Research/Software figure titles within each card */
+.research-interest-figure {
+  flex-direction: column;
+}
+
+.research-figure-title {
+  align-self: center;
+  width: 100%;
+  text-align: center;
+}

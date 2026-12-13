@@ -1900,3 +1900,16 @@ h1, h2, h3, h4 {
   line-height: 1.55;
   letter-spacing: -.01em;
 }
+
+
+/* Compact two-line slogan below homepage identity */
+.home-slogan-identity {
+  display: inline-block;
+  margin-top: .65rem;
+  padding: .55rem .8rem;
+  text-align: left;
+  font-size: .78rem;
+  line-height: 1.45;
+  font-style: italic;
+  font-weight: 500;
+}

@@ -98,6 +98,9 @@ function buildHero() {
           <h1>${INFO.name}</h1>
           <p class="hero-subtitle">${INFO.title}</p>
           <p class="hero-institution">${institution}</p>
+          <div class="home-slogan home-slogan-identity" role="note">
+            <span>AI Empowers Experts to Shape a Better Future - It Will Not Replace Them.</span>
+          </div>
         </div>
 
         <div class="hero-photo-wrap hero-photo-right">
@@ -115,10 +118,6 @@ function buildHero() {
         ${INFO.mission ? `<p class="hero-mission">${INFO.mission}</p>` : ''}
         ${tags ? `<div class="hero-tags">${tags}</div>` : ''}
         <div class="hero-links">${buttons}</div>
-      </div>
-
-      <div class="home-slogan" role="note">
-        <span>AI Empowers Experts to Shape a Better Future - It Will Not Replace Them.</span>
       </div>
 
       <div class="research-impact" aria-label="Research impact">

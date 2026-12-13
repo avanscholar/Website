@@ -99,7 +99,7 @@ function buildHero() {
           <p class="hero-subtitle">${INFO.title}</p>
           <p class="hero-institution">${institution}</p>
           <div class="home-slogan home-slogan-identity" role="note">
-            <span>AI Empowers Experts to Shape a Better Future - It Will Not Replace Them.</span>
+            <span>AI Empowers Experts to Shape a Better Future<br>It Will Not Replace Them.</span>
           </div>
         </div>
 

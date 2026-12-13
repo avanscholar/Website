@@ -17,14 +17,14 @@ const INFO = {
   mobile: "+1 602358----",
   lastUpdated: "May 2026",
   scholarStats: {
-    citations: 287,    // Enter current Google Scholar citation count, e.g. 250
+    citations: 293,    // Enter current Google Scholar citation count, e.g. 250
     hIndex: 8,       // Enter current Google Scholar h-index, e.g. 10
   },
 
   // ----------------------------------------------------------
   // MISSION
   // ----------------------------------------------------------
-  mission: "Advancing sustainable and circular industrial systems through explainable AI, data-driven engineering, and intelligent decision-making.",
+  mission: "Advancing Sustainability, the Circular Economy, and Net-Zero Goals Through Generative AI, Optimization, and Chemistry-Informed Intelligent Decision-Making Tools",
 
   // ----------------------------------------------------------
   // PROFILE PHOTO
@@ -37,10 +37,10 @@ const INFO = {
   // ----------------------------------------------------------
   researchTags: [
     "AI for Sustainable Process Systems Engineering",
-    "AI for Circular Systems",
-    "Product and Process Design",
+    "AI for Circular Economy",
+    "X-by-Design",
     "Life Cycle Assessment",
-    "Product End-of-life Modeling",
+    "(Spatial) Dynamic Life Cycle Inventory Modeling",
     "Optimization"
     
     

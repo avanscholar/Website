@@ -116,7 +116,7 @@ function buildHero() {
       </div>
 
       <div class="home-slogan" role="note">
-        <span>AI empowers experts to shape a better future—it will not replace them.</span>
+        <span>AI Empowers Experts to Shape a Better Future - It Will Not Replace Them.</span>
       </div>
 
       <div class="research-impact" aria-label="Research impact">

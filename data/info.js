@@ -347,11 +347,25 @@ const INFO = {
     },
     tags: ["Solar Energy", "Photovoltaics", "Natural Dyes"],
   },
+    {
+    title: "Life Cycle Analysis of Catalytic Biomass Gasification: Encompassing Circularity and Process Optimization",
+    authors: "Kaushik Kundu, Avan Kumar, Neethu Joshikumar, Hariprasad Kodamana, Kamal Kishore Pant",
+    venue: "AIChE Annual Meeting at Minneapolis",
+    year: 2026,
+    type: "conference",
+    featured: false,
+    links: {
+      // paper: "https://doi.org/10.1016/j.solener.2020.05.067",
+      // code: "#",
+      // project: "#",
+    },
+    // tags: ["Solar Energy", "Photovoltaics", "Natural Dyes"],
+  },
 
   {
     title: "Ontology-Informed Knowledge Database and Large Language Model Development: A Case Study on Battery Recycling",
     authors: "Kumar, Avan, George Stephanopoulos, and Bhavik R. Bakshi",
-    venue: "AIChE Annual Meeting at Boston",
+    venue: "AIChE Annual Meeting at  Minneapolis",
     year: 2026,
     type: "conference",
     featured: false,

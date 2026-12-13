@@ -1913,3 +1913,31 @@ h1, h2, h3, h4 {
   font-style: italic;
   font-weight: 500;
 }
+
+
+/* Center the homepage identity + portrait row */
+.hero-top-two-column {
+  grid-template-columns: max-content 210px;
+  justify-content: center;
+  align-items: center;
+  column-gap: 2.5rem;
+}
+
+.hero-photo-right {
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  .hero-top-two-column {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .hero-top-two-column .hero-identity {
+    text-align: center;
+  }
+
+  .home-slogan-identity {
+    text-align: center;
+  }
+}

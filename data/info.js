@@ -81,11 +81,7 @@ const INFO = {
   {
     icon: "♻️",
     title: "AI for Circular Economy",
-    description: "Developing AI-driven computational frameworks that systematically identify, evaluate, and optimize alternative recycling, reuse,"
-                 "recovery, and disposal pathways across the product life cycle. These frameworks integrate material and process knowledge with environmental,"
-                  "economic, and technical performance metrics to enable sustainable and circular-by-design decisions. Their applicability has been demonstrated"
-                  " across diverse products and material systems, providing a scalable approach for transitioning from conventional end-of-life management toward"
-                  "resource-efficient circular systems.",
+    description: "Developing AI-driven computational frameworks that systematically identify, evaluate, and optimize alternative recycling, reuse, recovery, and disposal pathways across the product life cycle. These frameworks integrate material and process knowledge with environmental, economic, and technical performance metrics to enable sustainable and circular-by-design decisions. Their applicability has been demonstrated across diverse products and material systems, providing a scalable approach for transitioning from conventional end-of-life management toward resource-efficient circular systems.",
   },
   {
     icon: "⚙️",

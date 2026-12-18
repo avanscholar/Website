@@ -196,19 +196,11 @@ function renderResearch(main) {
 
   const allResearchFigures = [
     ...endOfLifeFigures,
-    ...endOfLifeFigures,
     ...processModelingFigures,
     ...sustainableCircularFigures,
     ...scientificCurationFigures,
     ...academiaIndustryFigures,
   ].filter(Boolean);
-
-  const researchFigureScroller = allResearchFigures.map(fig => `
-    <figure class="research-scroll-card research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${fig.alt}">
-      ${fig.title ? `<figcaption class="research-figure-title">${fig.title}</figcaption>` : ''}
-      <img src="${fig.src}" alt="${fig.alt}" loading="lazy">
-    </figure>
-  `).join('');
 
   const softwareCards = software.map(s => {
     const tags = (s.tags || []).map(t => `<span class="pub-tag">${t}</span>`).join('');
@@ -274,14 +266,16 @@ function renderResearch(main) {
         </div>
 
         <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
-        ${researchFigureScroller ? `
+        ${allResearchFigures.length ? `
           <h2 class="section-title">Research Highlights</h2>
-          <div class="research-highlights-wrap">
-            <button type="button" class="research-highlights-arrow research-highlights-prev" aria-label="Scroll research highlights left">&#8592;</button>
-            <div class="research-horizontal-scroll" aria-label="Research highlights gallery">
-              ${researchFigureScroller}
-            </div>
-            <button type="button" class="research-highlights-arrow research-highlights-next" aria-label="Scroll research highlights right">&#8594;</button>
+          <div class="research-highlights-carousel" aria-label="Research highlights">
+            <button type="button" class="research-highlights-arrow research-highlights-prev" aria-label="Previous research highlight">&#8592;</button>
+            <figure class="research-featured-figure research-zoom-trigger research-highlight-figure" tabindex="0" role="button" aria-label="Enlarge ${allResearchFigures[0].alt}">
+              <figcaption class="research-figure-title" id="research-highlight-title">${allResearchFigures[0].title || ''}</figcaption>
+              <img id="research-highlight-img" src="${allResearchFigures[0].src}" alt="${allResearchFigures[0].alt}" loading="lazy">
+            </figure>
+            <button type="button" class="research-highlights-arrow research-highlights-next" aria-label="Next research highlight">&#8594;</button>
+            <div class="research-highlight-counter"><span id="research-highlight-current">1</span> / ${allResearchFigures.length}</div>
           </div>
         ` : ''}
       ` : ''}
@@ -300,14 +294,32 @@ function renderResearch(main) {
     </div>
   `;
 
-  const highlightsScroller = main.querySelector('.research-horizontal-scroll');
-  main.querySelector('.research-highlights-prev')?.addEventListener('click', () => {
-    if (!highlightsScroller) return;
-    highlightsScroller.scrollBy({ left: -Math.max(320, highlightsScroller.clientWidth * .75), behavior: 'smooth' });
+  const highlightImg = main.querySelector('#research-highlight-img');
+  const highlightTitle = main.querySelector('#research-highlight-title');
+  const highlightFigure = main.querySelector('.research-highlight-figure');
+  const highlightCurrent = main.querySelector('#research-highlight-current');
+  let highlightIndex = 0;
+
+  function showHighlight(index) {
+    if (!allResearchFigures.length) return;
+    highlightIndex = (index + allResearchFigures.length) % allResearchFigures.length;
+    const fig = allResearchFigures[highlightIndex];
+    if (highlightImg) {
+      highlightImg.src = fig.src;
+      highlightImg.alt = fig.alt;
+    }
+    if (highlightTitle) highlightTitle.textContent = fig.title || '';
+    if (highlightFigure) highlightFigure.setAttribute('aria-label', `Enlarge ${fig.alt}`);
+    if (highlightCurrent) highlightCurrent.textContent = String(highlightIndex + 1);
+  }
+
+  main.querySelector('.research-highlights-prev')?.addEventListener('click', e => {
+    e.stopPropagation();
+    showHighlight(highlightIndex - 1);
   });
-  main.querySelector('.research-highlights-next')?.addEventListener('click', () => {
-    if (!highlightsScroller) return;
-    highlightsScroller.scrollBy({ left: Math.max(320, highlightsScroller.clientWidth * .75), behavior: 'smooth' });
+  main.querySelector('.research-highlights-next')?.addEventListener('click', e => {
+    e.stopPropagation();
+    showHighlight(highlightIndex + 1);
   });
 
   const carouselImg = main.querySelector('#research-carousel-img');

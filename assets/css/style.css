@@ -2191,3 +2191,31 @@ h1, h2, h3, h4 {
     gap: .35rem;
   }
 }
+
+
+/* Software Tool: text first, full-width image directly below */
+.software-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.software-content {
+  width: 100%;
+}
+
+.software-image {
+  width: 100%;
+  display: block;
+}
+
+.software-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  aspect-ratio: auto;
+  border-radius: var(--radius-md);
+}

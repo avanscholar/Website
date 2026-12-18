@@ -184,22 +184,30 @@ function renderResearch(main) {
 
   const academiaIndustryFigures = [null, null, null];
 
-  const interestCards = interests.map((r, i) => `
+  const interestCards = interests.map(r => `
     <div class="research-interest-block">
       <div class="research-card">
         ${r.icon ? `<div class="research-icon">${r.icon}</div>` : ''}
         <h3>${r.title}</h3>
         <p>${r.description}</p>
       </div>
-      <div class="research-header-figures">
-        ${(i === 0 ? endOfLifeFigures : i === 1 ? processModelingFigures : i === 2 ? sustainableCircularFigures : i === 3 ? scientificCurationFigures : i === 4 ? academiaIndustryFigures : headerFigures).map(fig => fig ? `
-          <figure class="research-interest-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${fig.alt}">
-            ${fig.title ? `<figcaption class="research-figure-title">${fig.title}</figcaption>` : ''}
-            <img src="${fig.src}" alt="${fig.alt}" loading="lazy">
-          </figure>
-        ` : `<div class="research-interest-figure research-figure-empty" aria-hidden="true"></div>`).join('')}
-      </div>
     </div>
+  `).join('');
+
+  const allResearchFigures = [
+    ...headerFigures,
+    ...endOfLifeFigures,
+    ...processModelingFigures,
+    ...sustainableCircularFigures,
+    ...scientificCurationFigures,
+    ...academiaIndustryFigures,
+  ].filter(Boolean);
+
+  const researchFigureScroller = allResearchFigures.map(fig => `
+    <figure class="research-scroll-card research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${fig.alt}">
+      ${fig.title ? `<figcaption class="research-figure-title">${fig.title}</figcaption>` : ''}
+      <img src="${fig.src}" alt="${fig.alt}" loading="lazy">
+    </figure>
   `).join('');
 
   const softwareCards = software.map(s => {
@@ -253,15 +261,13 @@ function renderResearch(main) {
     <div class="container">
       ${interests.length ? `
         <h2 class="section-title">Research Interests</h2>
-        <div class="research-header-figures">
-          ${headerFigures.map(fig => `
-            <figure class="research-interest-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${fig.alt}">
-              ${fig.title ? `<figcaption class="research-figure-title">${fig.title}</figcaption>` : ''}
-              <img src="${fig.src}" alt="${fig.alt}" loading="lazy">
-            </figure>
-          `).join('')}
-        </div>
-        <div class="rp-list" style="margin-bottom:3rem;">${interestCards}</div>
+        <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
+        ${researchFigureScroller ? `
+          <h2 class="section-title">Research Highlights</h2>
+          <div class="research-horizontal-scroll" aria-label="Research highlights gallery">
+            ${researchFigureScroller}
+          </div>
+        ` : ''}
       ` : ''}
       ${software.length ? `
         <h2 class="section-title">Software Tools</h2>

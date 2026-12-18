@@ -2219,3 +2219,44 @@ h1, h2, h3, h4 {
   aspect-ratio: auto;
   border-radius: var(--radius-md);
 }
+
+
+/* Research Highlights: two compact sequential images at a time */
+.research-highlights-two {
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+}
+
+.research-highlight-pair {
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  min-width: 0;
+}
+
+.research-highlight-pair .research-scroll-card {
+  width: 100%;
+  min-width: 0;
+  padding: .7rem;
+}
+
+.research-highlight-pair .research-scroll-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: contain;
+}
+
+.research-highlight-pair .research-figure-title {
+  min-height: 2.4em;
+  font-size: .8rem;
+}
+
+@media (max-width: 700px) {
+  .research-highlight-pair {
+    grid-template-columns: 1fr;
+  }
+
+  .research-highlight-pair .research-scroll-card:nth-child(2) {
+    display: none;
+  }
+}

@@ -2050,3 +2050,70 @@ h1, h2, h3, h4 {
   object-fit: contain;
   border-radius: var(--radius-md);
 }
+
+
+/* Three-figure overview carousel directly below Research Interests */
+.research-overview-carousel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: .75rem;
+  margin: 0 0 2.5rem;
+}
+
+.research-overview-carousel .research-featured-figure {
+  grid-column: 2;
+  margin: 0;
+}
+
+.research-carousel-arrow {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--clr-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--clr-primary);
+  font-size: 1.2rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.research-carousel-arrow:hover {
+  border-color: var(--clr-accent);
+  color: var(--clr-accent);
+}
+
+.research-carousel-dots {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: .45rem;
+  margin-top: .15rem;
+}
+
+.research-carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--clr-border);
+  cursor: pointer;
+}
+
+.research-carousel-dot.active {
+  background: var(--clr-accent);
+}
+
+@media (max-width: 620px) {
+  .research-overview-carousel {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: .35rem;
+  }
+
+  .research-carousel-arrow {
+    width: 36px;
+    height: 36px;
+  }
+}

@@ -2160,3 +2160,34 @@ h1, h2, h3, h4 {
     height: 36px;
   }
 }
+
+
+/* Research Highlights carousel — same one-image strategy as overview */
+.research-highlights-carousel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: .75rem;
+  margin-bottom: 3rem;
+}
+
+.research-highlights-carousel .research-featured-figure {
+  grid-column: 2;
+  margin: 0;
+}
+
+.research-highlight-counter {
+  grid-column: 1 / -1;
+  text-align: center;
+  margin-top: .25rem;
+  color: var(--clr-muted);
+  font-size: .75rem;
+  font-weight: 600;
+}
+
+@media (max-width: 620px) {
+  .research-highlights-carousel {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: .35rem;
+  }
+}

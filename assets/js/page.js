@@ -261,7 +261,6 @@ function renderResearch(main) {
     <div class="container">
       ${interests.length ? `
         <h2 class="section-title">Research Interests</h2>
-        <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
         <div class="research-overview-carousel" aria-label="Research overview figures">
           <button type="button" class="research-carousel-arrow research-carousel-prev" aria-label="Previous research overview">&#8592;</button>
           <figure class="research-featured-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${headerFigures[0].alt}">
@@ -274,6 +273,7 @@ function renderResearch(main) {
           </div>
         </div>
 
+        <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
         ${researchFigureScroller ? `
           <h2 class="section-title">Research Highlights</h2>
           <div class="research-horizontal-scroll" aria-label="Research highlights gallery">

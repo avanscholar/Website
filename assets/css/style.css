@@ -2117,3 +2117,46 @@ h1, h2, h3, h4 {
     height: 36px;
   }
 }
+
+
+/* Arrow controls for horizontally scrolling Research Highlights */
+.research-highlights-wrap {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 46px;
+  gap: .65rem;
+  align-items: center;
+  margin-bottom: 3rem;
+}
+
+.research-highlights-wrap .research-horizontal-scroll {
+  margin-bottom: 0;
+}
+
+.research-highlights-arrow {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--clr-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--clr-primary);
+  font-size: 1.15rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.research-highlights-arrow:hover {
+  color: var(--clr-accent);
+  border-color: var(--clr-accent);
+}
+
+@media (max-width: 620px) {
+  .research-highlights-wrap {
+    grid-template-columns: 38px minmax(0, 1fr) 38px;
+    gap: .3rem;
+  }
+
+  .research-highlights-arrow {
+    width: 36px;
+    height: 36px;
+  }
+}

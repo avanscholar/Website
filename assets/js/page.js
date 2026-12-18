@@ -276,8 +276,12 @@ function renderResearch(main) {
         <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
         ${researchFigureScroller ? `
           <h2 class="section-title">Research Highlights</h2>
-          <div class="research-horizontal-scroll" aria-label="Research highlights gallery">
-            ${researchFigureScroller}
+          <div class="research-highlights-wrap">
+            <button type="button" class="research-highlights-arrow research-highlights-prev" aria-label="Scroll research highlights left">&#8592;</button>
+            <div class="research-horizontal-scroll" aria-label="Research highlights gallery">
+              ${researchFigureScroller}
+            </div>
+            <button type="button" class="research-highlights-arrow research-highlights-next" aria-label="Scroll research highlights right">&#8594;</button>
           </div>
         ` : ''}
       ` : ''}
@@ -295,6 +299,16 @@ function renderResearch(main) {
       <img class="research-lightbox-img" src="" alt="">
     </div>
   `;
+
+  const highlightsScroller = main.querySelector('.research-horizontal-scroll');
+  main.querySelector('.research-highlights-prev')?.addEventListener('click', () => {
+    if (!highlightsScroller) return;
+    highlightsScroller.scrollBy({ left: -Math.max(320, highlightsScroller.clientWidth * .75), behavior: 'smooth' });
+  });
+  main.querySelector('.research-highlights-next')?.addEventListener('click', () => {
+    if (!highlightsScroller) return;
+    highlightsScroller.scrollBy({ left: Math.max(320, highlightsScroller.clientWidth * .75), behavior: 'smooth' });
+  });
 
   const carouselImg = main.querySelector('#research-carousel-img');
   const carouselTitle = main.querySelector('#research-carousel-title');

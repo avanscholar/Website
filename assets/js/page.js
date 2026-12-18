@@ -194,8 +194,10 @@ function renderResearch(main) {
     </div>
   `).join('');
 
+  const featuredResearchFigure = headerFigures[0];
+
   const allResearchFigures = [
-    ...headerFigures,
+    ...headerFigures.slice(1),
     ...endOfLifeFigures,
     ...processModelingFigures,
     ...sustainableCircularFigures,
@@ -264,6 +266,12 @@ function renderResearch(main) {
         <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
         ${researchFigureScroller ? `
           <h2 class="section-title">Research Highlights</h2>
+          ${featuredResearchFigure ? `
+            <figure class="research-featured-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${featuredResearchFigure.alt}">
+              ${featuredResearchFigure.title ? `<figcaption class="research-figure-title">${featuredResearchFigure.title}</figcaption>` : ''}
+              <img src="${featuredResearchFigure.src}" alt="${featuredResearchFigure.alt}" loading="lazy">
+            </figure>
+          ` : ''}
           <div class="research-horizontal-scroll" aria-label="Research highlights gallery">
             ${researchFigureScroller}
           </div>

@@ -17,7 +17,7 @@ const INFO = {
   mobile: "+1 602358----",
   lastUpdated: "May 2026",
   scholarStats: {
-    citations: 293,    // Enter current Google Scholar citation count, e.g. 250
+    citations: 296,    // Enter current Google Scholar citation count, e.g. 250
     hIndex: 8,       // Enter current Google Scholar h-index, e.g. 10
   },
 
@@ -54,7 +54,7 @@ const INFO = {
     "He earned his PhD in Chemical Engineering from IIT Delhi, where his research focused on integrating deep learning, natural language processing, and optimization techniques to advance sustainable engineering systems. His work spanned diverse applications, including plastic recycling, process modeling, renewable energy systems, catalyst design, and carbon capture and utilization (CCU).",
     // "I have developed and applied domain-specific LLM frameworks such as Ex-SciBERT, H2-BERT, Recycle-BERT, and CCU-LLaMA for extracting structured knowledge from scientific literature across areas, including carbon capture, hydrogen production, and plastic recycling. My work also combines explainable AI and multi-objective optimization (e.g., Bayesian optimization with interpretable deep learning models) to design efficient and sustainable chemical systems. ",
     // "My recent work includes AI-enabled frameworks for life cycle and environmental impact inventory development, circular pathway discovery, and sustainable-by-design materials, along with industrial collaborations in bioprocess optimization and direct air capture (DAC) systems. ",
-    "Throughout his research career, he has authored 14 peer-reviewed articles in leading journals, including Environmental Science & Technology, ACS Sustainable Chemistry & Engineering, Computers & Chemical Engineering, Fuel, and Energy Conversion and Management. He has also presented his research at six national and international conferences, including PSE, AIChE, ACLCA, and ESCAPE, and has contributed two book chapters. Since beginning his PhD, he has actively mentored graduate and undergraduate researchers on interdisciplinary research projects, a role he continues in his current postdoctoral research.",
+    "Throughout his research career, he has authored 14 peer-reviewed articles in leading journals, including Environmental Science & Technology, ACS Sustainable Chemistry & Engineering, Computers & Chemical Engineering, Fuel, and Energy Conversion and Management. He has also presented his research at eight national and international conferences, including PSE, AIChE, ACLCA, and ESCAPE, and has contributed two book chapters. Since beginning his PhD, he has actively mentored graduate and undergraduate researchers on interdisciplinary research projects, a role he continues in his current postdoctoral research.",
     "His research vision is to develop trustworthy, interpretable, and chemistry-informed AI frameworks that integrate scientific knowledge, process modeling, sustainability assessment, and optimization to accelerate the design of sustainable chemical and materials systems. His long-term goal is to enable data-driven discovery and decision-making across material design, process development, circular supply chains, and end-of-life systems, ultimately advancing economically viable, resource-efficient, and net-zero industrial technologies."
   ],
 
@@ -79,30 +79,30 @@ const INFO = {
   // ----------------------------------------------------------
   research: [
   {
-    icon: "♻️",
-    title: "AI for Circular Economy",
-    description: "The circular economy is constrained by limited access to information on end-of-life processes, resulting in an estimated Euro 25 billion in value loss. Developing AI-driven computational frameworks that systematically identify, evaluate, and optimize alternative recycling, reuse, recovery, and disposal pathways across the product life cycle. These frameworks integrate material and process knowledge with environmental, economic, and technical performance metrics to enable sustainable and circular-by-design decisions. Their applicability has been demonstrated across diverse products and material systems, providing a scalable approach for transitioning from conventional end-of-life management toward resource-efficient circular systems.",
+    icon: "",
+    title: "AI-Driven Frameworks for Sustainable and Circular Product Life Cycles",
+    description: "At the global scale, value loss across product supply chains is estimated at approximately €26 trillion, equivalent to 31% of GDP. Transitioning from a linear to a circular economy could reduce this loss, but progress is hindered by limited knowledge of product end-of-life processes, which account for about 40% of total losses. My research develops AI-driven computational frameworks to identify, evaluate, and optimize recycling, reuse, recovery, and disposal pathways across product life cycles. By integrating material and process knowledge with environmental, economic, and technical metrics, these frameworks support sustainable, circular decisions. Their applicability has been demonstrated in plastic recycling, life cycle inventory development, battery recycling, waste valorization, and resource allocation. This work offers a scalable approach to advancing resource-efficient circular systems.",
   },
   {
-    icon: "⚙️",
-    title: "Explainable AI for Process Modeling",
-    description: "Developing interpretable machine-learning and process-modeling frameworks to predict process performance, identify influential operating variables, and optimize waste-to-value pathways. A key contribution is the design of closed-loop process systems, where unreacted raw materials and process intermediates are recovered and recirculated back into the process rather than discarded. This integration reduces virgin material demand and waste generation while improving resource efficiency, product recovery, and overall process sustainability.",
+    // icon: ""
+    title: "Explainable AI for Closed-Loop Process Design and Optimization",
+    description:  "A key barrier to the real-world adoption of AI is the limited explainability of many models. Interpretable machine learning can build stakeholder trust while predicting process performance, identifying influential operating variables, and optimizing process pathways. Integrated with experimental systems, these models can enable closed-loop engineering that uses resources efficiently, reduces reliance on repeated expert intervention, and connects decision-making across process stages. Coupling the framework with large language models (LLMs) could also automate report generation, supporting a semi-automated system that learns from experiments and guides process design toward cost-effective and sustainable outcomes.",
   },
+  // {
+  //   icon: "",
+  //   title: "AI for Sustainable and Circular Systems Engineering",
+  //   description: "<strong>Process-level:</strong> Developing AI-driven process frameworks by integrating thermodynamic modeling, superstructure generation, and multi-objective optimization to discover economically viable, circular, and net-zero process pathways.<br><br><strong>System-level:</strong> Developing AI-driven life-cycle network frameworks by integrating production, use, reuse, recycling, recovery, and end-of-life pathways to discover sustainable material flows and circular product systems.",
+  // },
   {
-    icon: "🤖",
-    title: "AI for Sustainable and Circular Systems Engineering",
-    description: "<strong>Process-level:</strong> Developing AI-driven process frameworks by integrating thermodynamic modeling, superstructure generation, and multi-objective optimization to discover economically viable, circular, and net-zero process pathways.<br><br><strong>System-level:</strong> Developing AI-driven life-cycle network frameworks by integrating production, use, reuse, recycling, recovery, and end-of-life pathways to discover sustainable material flows and circular product systems.",
+    icon: "",
+    title: "AI- and Chemistry-Informed Life Cycle Inventories for Emerging Technologies",
+    description: "A major barrier to optimizing supply chains and product life cycles for sustainability, circularity, and net-zero goals is the lack of life cycle inventory (LCI) data for emerging technologies, particularly end-of-life processes. Existing databases, including ecoinvent, USLCI, and GREET, rely on available studies and expert input, and may not capture rapidly developing technologies. My research aims to develop an AI- and chemistry-informed framework that retrieves new scientific publications, extracts reported process inventories, validates them against fundamental chemical and physical principles—including mass and energy balances—and supplements them with data from established databases. The framework will organize these data into comprehensive process superstructures for individual products. By transforming unstructured scientific literature into structured, machine-readable information, customized open-source LLMs can enable systematic knowledge discovery, process modeling, optimization, and sustainability assessment.",
   },
-  {
-    icon: "📚",
-    title: "AI- and Literature-Driven Scientific Data Curation",
-    description: "Using domain-adapted language models, ontologies, and knowledge graphs to transform scientific literature into structured, traceable process and sustainability data. Data serves as the fuel for intelligent systems. Customized open-source LLMs can transform vast amounts of unstructured scientific information into structured, machine-readable data, enabling systematic knowledge discovery, modeling, optimization, and sustainability assessment.",
-  },
-  {
-    icon: "🏭",
-    title: "Bridging Knowledge Gaps Between Academia and Industry",
-    description: "Translating laboratory research into pilot- and industrial-scale solutions through process simulation, experimental validation, optimization, and sustainability assessment. A significant gap remains between academic research outcomes and their practical implementation at industrial scale. Bridging this gap requires translating fragmented scientific knowledge into actionable engineering insights. Large language models (LLMs) can systematically mine scientific literature and transform unstructured information into structured, machine-readable data on materials, process conditions, performance, costs, and environmental impacts. Integrating this knowledge with process modeling, scale-up, optimization, and sustainability assessment can accelerate the transition from laboratory discoveries to pilot- and industrial-scale implementation, enabling technically feasible, economically viable, sustainable, and circular systems.",
-  },
+  //   {
+  //   icon: "🏭",
+  //   title: "Bridging Knowledge Gaps Between Academia and Industry",
+  //   description: "Translating laboratory research into pilot- and industrial-scale solutions through process simulation, experimental validation, optimization, and sustainability assessment. A significant gap remains between academic research outcomes and their practical implementation at industrial scale. Bridging this gap requires translating fragmented scientific knowledge into actionable engineering insights. Large language models (LLMs) can systematically mine scientific literature and transform unstructured information into structured, machine-readable data on materials, process conditions, performance, costs, and environmental impacts. Integrating this knowledge with process modeling, scale-up, optimization, and sustainability assessment can accelerate the transition from laboratory discoveries to pilot- and industrial-scale implementation, enabling technically feasible, economically viable, sustainable, and circular systems.",
+  // },
 ],
 
   // ----------------------------------------------------------

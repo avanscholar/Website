@@ -194,10 +194,8 @@ function renderResearch(main) {
     </div>
   `).join('');
 
-  const featuredResearchFigure = headerFigures[0];
-
   const allResearchFigures = [
-    ...headerFigures.slice(1),
+    ...endOfLifeFigures,
     ...endOfLifeFigures,
     ...processModelingFigures,
     ...sustainableCircularFigures,
@@ -264,14 +262,20 @@ function renderResearch(main) {
       ${interests.length ? `
         <h2 class="section-title">Research Interests</h2>
         <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
+        <div class="research-overview-carousel" aria-label="Research overview figures">
+          <button type="button" class="research-carousel-arrow research-carousel-prev" aria-label="Previous research overview">&#8592;</button>
+          <figure class="research-featured-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${headerFigures[0].alt}">
+            <figcaption class="research-figure-title" id="research-carousel-title">${headerFigures[0].title}</figcaption>
+            <img id="research-carousel-img" src="${headerFigures[0].src}" alt="${headerFigures[0].alt}" loading="eager">
+          </figure>
+          <button type="button" class="research-carousel-arrow research-carousel-next" aria-label="Next research overview">&#8594;</button>
+          <div class="research-carousel-dots" aria-label="Research overview position">
+            ${headerFigures.map((_, i) => `<button type="button" class="research-carousel-dot${i === 0 ? ' active' : ''}" data-index="${i}" aria-label="Show overview figure ${i + 1}"></button>`).join('')}
+          </div>
+        </div>
+
         ${researchFigureScroller ? `
           <h2 class="section-title">Research Highlights</h2>
-          ${featuredResearchFigure ? `
-            <figure class="research-featured-figure research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${featuredResearchFigure.alt}">
-              ${featuredResearchFigure.title ? `<figcaption class="research-figure-title">${featuredResearchFigure.title}</figcaption>` : ''}
-              <img src="${featuredResearchFigure.src}" alt="${featuredResearchFigure.alt}" loading="lazy">
-            </figure>
-          ` : ''}
           <div class="research-horizontal-scroll" aria-label="Research highlights gallery">
             ${researchFigureScroller}
           </div>
@@ -291,6 +295,39 @@ function renderResearch(main) {
       <img class="research-lightbox-img" src="" alt="">
     </div>
   `;
+
+  const carouselImg = main.querySelector('#research-carousel-img');
+  const carouselTitle = main.querySelector('#research-carousel-title');
+  const carouselFigure = main.querySelector('.research-overview-carousel .research-featured-figure');
+  const carouselDots = [...main.querySelectorAll('.research-carousel-dot')];
+  let overviewIndex = 0;
+
+  function showOverview(index) {
+    overviewIndex = (index + headerFigures.length) % headerFigures.length;
+    const fig = headerFigures[overviewIndex];
+    if (carouselImg) {
+      carouselImg.src = fig.src;
+      carouselImg.alt = fig.alt;
+    }
+    if (carouselTitle) carouselTitle.textContent = fig.title || '';
+    if (carouselFigure) carouselFigure.setAttribute('aria-label', `Enlarge ${fig.alt}`);
+    carouselDots.forEach((dot, i) => dot.classList.toggle('active', i === overviewIndex));
+  }
+
+  main.querySelector('.research-carousel-prev')?.addEventListener('click', e => {
+    e.stopPropagation();
+    showOverview(overviewIndex - 1);
+  });
+  main.querySelector('.research-carousel-next')?.addEventListener('click', e => {
+    e.stopPropagation();
+    showOverview(overviewIndex + 1);
+  });
+  carouselDots.forEach(dot => {
+    dot.addEventListener('click', e => {
+      e.stopPropagation();
+      showOverview(Number(dot.dataset.index));
+    });
+  });
 
   const lightbox = main.querySelector('#research-lightbox');
   const lightboxImg = lightbox ? lightbox.querySelector('.research-lightbox-img') : null;

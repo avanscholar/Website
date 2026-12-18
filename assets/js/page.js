@@ -268,14 +268,11 @@ function renderResearch(main) {
         <div class="rp-list" style="margin-bottom:2rem;">${interestCards}</div>
         ${allResearchFigures.length ? `
           <h2 class="section-title">Research Highlights</h2>
-          <div class="research-highlights-carousel" aria-label="Research highlights">
-            <button type="button" class="research-highlights-arrow research-highlights-prev" aria-label="Previous research highlight">&#8592;</button>
-            <figure class="research-featured-figure research-zoom-trigger research-highlight-figure" tabindex="0" role="button" aria-label="Enlarge ${allResearchFigures[0].alt}">
-              <figcaption class="research-figure-title" id="research-highlight-title">${allResearchFigures[0].title || ''}</figcaption>
-              <img id="research-highlight-img" src="${allResearchFigures[0].src}" alt="${allResearchFigures[0].alt}" loading="lazy">
-            </figure>
-            <button type="button" class="research-highlights-arrow research-highlights-next" aria-label="Next research highlight">&#8594;</button>
-            <div class="research-highlight-counter"><span id="research-highlight-current">1</span> / ${allResearchFigures.length}</div>
+          <div class="research-highlights-carousel research-highlights-two" aria-label="Research highlights">
+            <button type="button" class="research-highlights-arrow research-highlights-prev" aria-label="Previous research highlights">&#8592;</button>
+            <div class="research-highlight-pair" id="research-highlight-pair"></div>
+            <button type="button" class="research-highlights-arrow research-highlights-next" aria-label="Next research highlights">&#8594;</button>
+            <div class="research-highlight-counter"><span id="research-highlight-current">1</span>–<span id="research-highlight-end">${Math.min(2, allResearchFigures.length)}</span> / ${allResearchFigures.length}</div>
           </div>
         ` : ''}
       ` : ''}
@@ -294,33 +291,51 @@ function renderResearch(main) {
     </div>
   `;
 
-  const highlightImg = main.querySelector('#research-highlight-img');
-  const highlightTitle = main.querySelector('#research-highlight-title');
-  const highlightFigure = main.querySelector('.research-highlight-figure');
+  const highlightPair = main.querySelector('#research-highlight-pair');
   const highlightCurrent = main.querySelector('#research-highlight-current');
+  const highlightEnd = main.querySelector('#research-highlight-end');
   let highlightIndex = 0;
 
-  function showHighlight(index) {
-    if (!allResearchFigures.length) return;
+  function showHighlights(index) {
+    if (!allResearchFigures.length || !highlightPair) return;
     highlightIndex = (index + allResearchFigures.length) % allResearchFigures.length;
-    const fig = allResearchFigures[highlightIndex];
-    if (highlightImg) {
-      highlightImg.src = fig.src;
-      highlightImg.alt = fig.alt;
-    }
-    if (highlightTitle) highlightTitle.textContent = fig.title || '';
-    if (highlightFigure) highlightFigure.setAttribute('aria-label', `Enlarge ${fig.alt}`);
+    const visible = [
+      allResearchFigures[highlightIndex],
+      allResearchFigures[(highlightIndex + 1) % allResearchFigures.length],
+    ].filter(Boolean);
+
+    highlightPair.innerHTML = visible.map(fig => `
+      <figure class="research-scroll-card research-zoom-trigger" tabindex="0" role="button" aria-label="Enlarge ${fig.alt}">
+        ${fig.title ? `<figcaption class="research-figure-title">${fig.title}</figcaption>` : ''}
+        <img src="${fig.src}" alt="${fig.alt}" loading="lazy">
+      </figure>
+    `).join('');
+
+    highlightPair.querySelectorAll('.research-zoom-trigger').forEach(figure => {
+      const img = figure.querySelector('img');
+      figure.addEventListener('click', () => openResearchFigure(img));
+      figure.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openResearchFigure(img);
+        }
+      });
+    });
+
     if (highlightCurrent) highlightCurrent.textContent = String(highlightIndex + 1);
+    if (highlightEnd) highlightEnd.textContent = String(Math.min(highlightIndex + 2, allResearchFigures.length));
   }
 
   main.querySelector('.research-highlights-prev')?.addEventListener('click', e => {
     e.stopPropagation();
-    showHighlight(highlightIndex - 1);
+    showHighlights(highlightIndex - 2);
   });
   main.querySelector('.research-highlights-next')?.addEventListener('click', e => {
     e.stopPropagation();
-    showHighlight(highlightIndex + 1);
+    showHighlights(highlightIndex + 2);
   });
+
+  showHighlights(0);
 
   const carouselImg = main.querySelector('#research-carousel-img');
   const carouselTitle = main.querySelector('#research-carousel-title');

@@ -14,7 +14,7 @@ const INFO = {
   department: "School of Sustainability",
   location: "Tempe, Arizona 85288",
   email: "akuma469@asu.edu",
-  mobile: "+1 602358----",
+  mobile: "+1 602-358-9590",
   lastUpdated: "May 2026",
   scholarStats: {
     citations: 296,    // Enter current Google Scholar citation count, e.g. 250

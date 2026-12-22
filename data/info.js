@@ -521,6 +521,11 @@ const INFO = {
   // ----------------------------------------------------------
   workExperience: [
     {
+      role: "Early Career Editorial Board Member",
+      organization: "DATA, MDPI"
+      period: "Oct 2026 – Present"
+    },
+    {
       role: "Postdoctoral Researcher",
       organization: "Arizona State University",
       department: "School of Sustainability",

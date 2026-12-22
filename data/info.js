@@ -522,7 +522,7 @@ const INFO = {
   workExperience: [
     {
       role: "Early Career Editorial Board Member",
-      organization: "DATA, MDPI"
+      organization: "DATA, MDPI",
       period: "Oct 2026 – Present"
     },
     {

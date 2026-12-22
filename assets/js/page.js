@@ -498,26 +498,36 @@ function renderEducation(main) {
 
 // ---- Work Experience ----
 function renderWorkExperience(main) {
-  const jobs = INFO.workExperience || [];
+  const jobs = Array.isArray(INFO.workExperience) ? INFO.workExperience : [];
 
+  if (!main) return;
   if (!jobs.length) {
     main.innerHTML = '<div class="container"><p>No work experience listed.</p></div>';
     return;
   }
 
   const items = jobs.map(j => {
-    const bullets = (j.highlights || []).map(h => `<li>${h}</li>`).join('');
+    if (!j || typeof j !== 'object') return '';
+
+    const role = j.role || 'Position';
+    const organization = j.organization || '';
+    const department = j.department ? ` &middot; ${j.department}` : '';
+    const period = j.period || '';
+    const bullets = Array.isArray(j.highlights)
+      ? j.highlights.filter(Boolean).map(h => `<li>${h}</li>`).join('')
+      : '';
+
     return `
       <div class="edu-item">
-        <div class="edu-degree">${j.role}</div>
-        <div class="edu-institution">${j.organization}${j.department ? ` &middot; ${j.department}` : ''}</div>
-        <div class="edu-year">${j.period}</div>
+        <div class="edu-degree">${role}</div>
+        ${organization ? `<div class="edu-institution">${organization}${department}</div>` : ''}
+        ${period ? `<div class="edu-year">${period}</div>` : ''}
         ${j.location ? `<div class="edu-meta">${j.location}</div>` : ''}
         ${j.description ? `<div class="edu-meta" style="margin-top:.35rem;">${j.description}</div>` : ''}
         ${bullets ? `<ul class="work-highlights">${bullets}</ul>` : ''}
       </div>
     `;
-  }).join('');
+  }).filter(Boolean).join('');
 
   main.innerHTML = `<div class="container"><div class="edu-timeline">${items}</div></div>`;
 }
